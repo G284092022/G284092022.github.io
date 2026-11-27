@@ -1,162 +1,612 @@
 <!DOCTYPE html>
-<!-- oss-template-2026:placeholder （この目印で，scripts/check.sh が「準備中」のページかどうかを見分けます） -->
-<!--
-  テンプレートの「準備中」のページです．
-  このページが https://ユーザー名.github.io/ に表示されたら，GitHub Pages の設定は成功です．
-  第7回の実習4で，このファイルを第6回で作った index.html に置きかえます．
--->
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>準備中</title>
-  <style>
-    /* ===== 色の設定 ===== */
-    :root {
-      --main-color: #2e7d32;  /* メインの色（見出し・番号） */
-      --bg-color: #f5f8f5;    /* ページの背景の色 */
-      --card-color: #ffffff;  /* カードの背景の色 */
-      --text-color: #222222;  /* 文字の色 */
-      --sub-color: #666666;   /* 補足の文字の色 */
-      --line-color: #dfe6df;  /* 区切り線の色 */
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ネーム・ニック | Portfolio</title>
 
-    /* パソコンやスマートフォンがダークモードのときの色 */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --main-color: #81c784;
-        --bg-color: #121512;
-        --card-color: #1e231e;
-        --text-color: #e8ece8;
-        --sub-color: #a0a8a0;
-        --line-color: #2f362f;
-      }
-    }
+    <style>
+        /* ==============================
+           ページ全体の基本設定
+        ============================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* ページ全体：カードを画面のまんなかに置く */
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      box-sizing: border-box;
-      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-      line-height: 1.8;
-      color: var(--text-color);
-      background: var(--bg-color);
-    }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    /* まんなかのカード */
-    main {
-      width: 100%;
-      max-width: 600px;
-      padding: 32px 28px;
-      background: var(--card-color);
-      border-top: 6px solid var(--main-color);
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-    }
+        body {
+            font-family: "Yu Mincho", "Hiragino Mincho ProN",
+                         "Noto Serif JP", serif;
+            background-color: #101a16;
+            color: #e8e8dc;
+            line-height: 1.9;
+        }
 
-    h1 {
-      margin: 0 0 4px;
-      font-size: clamp(1.3rem, 6vw, 1.6rem);  /* スマートフォンでは少し小さくする */
-      line-height: 1.4;
-      color: var(--main-color);
-    }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-    h2 {
-      margin: 28px 0 8px;
-      padding-bottom: 4px;
-      font-size: 1.05rem;
-      border-bottom: 1px solid var(--line-color);
-    }
+        /* ==============================
+           ヘッダー・ナビゲーション
+        ============================== */
+        header {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #101a16;
+            border-bottom: 1px solid #344b3e;
+        }
 
-    /* 「設定は成功」のバッジ */
-    .badge {
-      display: inline-block;
-      margin: 8px 0 0;
-      padding: 2px 12px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      color: var(--card-color);
-      background: var(--main-color);
-      border-radius: 999px;
-    }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #b5c9a8;
+        }
 
-    /* 「次にやること」の番号つきリスト */
-    ol {
-      margin: 0;
-      padding-left: 1.4em;
-    }
-    li {
-      margin-bottom: 6px;
-    }
-    li::marker {
-      font-weight: bold;
-      color: var(--main-color);
-    }
+        nav {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+        }
 
-    /* コマンドの見た目 */
-    code {
-      padding: 1px 6px;
-      font-family: "SFMono-Regular", Consolas, monospace;
-      font-size: 0.88em;
-      background: var(--bg-color);
-      border-radius: 4px;
-      white-space: nowrap;  /* コマンドの途中で折り返さない */
-    }
+        nav a {
+            transition: color 0.3s;
+        }
 
-    /* 補足の小さな文字 */
-    .sub {
-      font-size: 0.9rem;
-      color: var(--sub-color);
-    }
+        nav a:hover {
+            color: #a5c58d;
+        }
 
-    /* いちばん下の小さな文字 */
-    footer {
-      margin-top: 28px;
-      padding-top: 12px;
-      font-size: 0.8rem;
-      color: var(--sub-color);
-      border-top: 1px solid var(--line-color);
-    }
-    a {
-      color: var(--main-color);
-    }
-  </style>
+        /* ==============================
+           メインビジュアル
+        ============================== */
+        .hero {
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #101a16 0%,
+                    #1b3025 55%,
+                    #263b2e 100%
+                );
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 背景に和風の円形装飾を配置 */
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border: 1px solid rgba(181, 201, 168, 0.2);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 25px rgba(181, 201, 168, 0.025),
+                0 0 0 50px rgba(181, 201, 168, 0.025);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-subtitle {
+            color: #b5c9a8;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 58px);
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            color: #f0f0e6;
+        }
+
+        .hero-description {
+            color: #c3cbbd;
+            font-size: 15px;
+            letter-spacing: 3px;
+        }
+
+        .hero-line {
+            width: 55px;
+            height: 2px;
+            background-color: #9bb58b;
+            margin: 30px auto;
+        }
+
+        .hero-message {
+            font-size: 19px;
+            letter-spacing: 3px;
+        }
+
+        /* ==============================
+           共通セクション設定
+        ============================== */
+        section {
+            padding: 85px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            display: block;
+            color: #91ad7d;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 {
+            font-size: 27px;
+            letter-spacing: 5px;
+            font-weight: normal;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: #91ad7d;
+            margin: 20px auto 0;
+        }
+
+        /* ==============================
+           プロフィールセクション
+        ============================== */
+        #about {
+            background-color: #17231d;
+        }
+
+        .profile-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border: 1px solid #3b5544;
+            background-color: #1d2c23;
+        }
+
+        .profile-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #34483a;
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-label {
+            width: 120px;
+            flex-shrink: 0;
+            color: #9bb58b;
+            font-size: 14px;
+        }
+
+        .profile-value {
+            font-size: 15px;
+        }
+
+        .catch-copy {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 20px;
+            letter-spacing: 3px;
+            color: #c5d4b8;
+        }
+
+        /* ==============================
+           趣味セクション
+        ============================== */
+        #hobby {
+            background-color: #101a16;
+        }
+
+        .hobby-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 45px 30px;
+            text-align: center;
+            border: 1px solid #52664e;
+            background-color: #1b2a21;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-5px);
+            border-color: #a5c58d;
+        }
+
+        .hobby-symbol {
+            font-size: 42px;
+            color: #a5c58d;
+            margin-bottom: 15px;
+        }
+
+        .hobby-card h3 {
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .hobby-card p {
+            font-size: 14px;
+            color: #bdc8b9;
+        }
+
+        /* ==============================
+           プログラミングセクション
+        ============================== */
+        #programming {
+            background-color: #17231d;
+        }
+
+        .skill-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 35px;
+            background-color: #1d2c23;
+            border-left: 3px solid #91ad7d;
+        }
+
+        .skill-card h3 {
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 12px;
+            color: #c5d4b8;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: #c0c9bb;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 5px 22px;
+            border: 1px solid #718b65;
+            color: #b5c9a8;
+            letter-spacing: 2px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ==============================
+           学習目標セクション
+        ============================== */
+        #learning {
+            background-color: #101a16;
+        }
+
+        .learning-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .learning-content p {
+            margin-bottom: 25px;
+            color: #c7cec2;
+            font-size: 15px;
+        }
+
+        .learning-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .learning-item {
+            padding: 15px 30px;
+            border: 1px solid #52664e;
+            background-color: #1b2a21;
+            color: #c5d4b8;
+            letter-spacing: 2px;
+        }
+
+        /* ==============================
+           最後のメッセージ
+        ============================== */
+        #message {
+            text-align: center;
+            background-color: #20352a;
+            padding: 75px 20px;
+        }
+
+        #message h2 {
+            font-size: 25px;
+            font-weight: normal;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        #message p {
+            color: #c5d4b8;
+            letter-spacing: 2px;
+        }
+
+        .message-decoration {
+            color: #a5c58d;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* ==============================
+           フッター
+        ============================== */
+        footer {
+            padding: 25px;
+            text-align: center;
+            background-color: #0b120e;
+            color: #879585;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* ==============================
+           スマートフォン向けレイアウト
+        ============================== */
+        @media screen and (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 18px 10px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav {
+                gap: 15px;
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            .hero h1 {
+                letter-spacing: 4px;
+            }
+
+            .hero-message {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .section-title h2 {
+                font-size: 23px;
+            }
+
+            .profile-card {
+                padding: 25px 20px;
+            }
+
+            .profile-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .profile-label {
+                width: auto;
+            }
+
+            .catch-copy {
+                font-size: 17px;
+            }
+
+            .hobby-card {
+                padding: 35px 20px;
+            }
+
+            .skill-card {
+                padding: 25px 20px;
+            }
+
+            .learning-list {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .learning-item {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <main>
-    <h1>このサイトは準備中です</h1>
-    <p class="badge">GitHub Pages の設定 OK</p>
-    <p>このページが表示されていれば，あなたのリポジトリは正しく公開されています．
-      あとは，このページを自分のサイトに置きかえるだけです．</p>
 
-    <h2>次にやること</h2>
-    <ol>
-      <li>このリポジトリを，SSHのURLで <code>git clone</code> する</li>
-      <li><code>index.html</code> を，第6回で作ったサイトに置きかえる</li>
-      <li><code>bash scripts/check.sh</code> で，公開前のチェックをする</li>
-      <li><code>git add</code> → <code>git commit</code> → <code>git push origin main</code> する</li>
-      <li>数分待ってから，このページを再読み込みする</li>
-    </ol>
-    <p class="sub">再読み込みしても変わらないときは，強制再読み込み（Windows：Ctrl + F5，Mac：Command + Shift + R）を試しましょう．</p>
+    <!-- ==============================
+         ヘッダー・ページ内メニュー
+    ============================== -->
+    <header>
+        <div class="logo">和 - NICK -</div>
 
-    <h2>公開する前に</h2>
-    <ul>
-      <li>本名のフルネーム・学籍番号・住所・電話番号・メールアドレスが入っていないか</li>
-      <li>自己紹介に書いていないことを，AIが付け足していないか</li>
-    </ul>
-    <p class="sub">このリポジトリは Public です．サイトだけでなく，ファイルの中身やコミットの履歴も，誰でも見ることができます．</p>
+        <nav>
+            <a href="#about">PROFILE</a>
+            <a href="#hobby">HOBBY</a>
+            <a href="#programming">SKILL</a>
+            <a href="#learning">LEARNING</a>
+        </nav>
+    </header>
 
+    <!-- ==============================
+         メインビジュアル
+    ============================== -->
+    <main>
+        <div class="hero">
+            <div class="hero-content">
+                <p class="hero-subtitle">MY PORTFOLIO</p>
+
+                <h1>ネーム・ニック</h1>
+
+                <p class="hero-description">
+                    自分らしく、一歩ずつ。
+                </p>
+
+                <div class="hero-line"></div>
+
+                <p class="hero-message">
+                    最近バイト三昧です。
+                </p>
+            </div>
+        </div>
+
+        <!-- ==============================
+             プロフィール
+        ============================== -->
+        <section id="about">
+            <div class="section-title">
+                <span>01 / PROFILE</span>
+                <h2>自己紹介</h2>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-item">
+                    <div class="profile-label">名前</div>
+                    <div class="profile-value">ネーム・ニック</div>
+                </div>
+
+                <div class="profile-item">
+                    <div class="profile-label">学年</div>
+                    <div class="profile-value">秘密</div>
+                </div>
+
+                <div class="profile-item">
+                    <div class="profile-label">所属</div>
+                    <div class="profile-value">秘密</div>
+                </div>
+
+            </div>
+
+            <p class="catch-copy">
+                最近バイト三昧です。
+            </p>
+        </section>
+
+        <!-- ==============================
+             趣味・好きなこと
+        ============================== -->
+        <section id="hobby">
+            <div class="section-title">
+                <span>02 / HOBBY</span>
+                <h2>趣味・好きなこと</h2>
+            </div>
+
+            <div class="hobby-card">
+                <div class="hobby-symbol">◇</div>
+
+                <h3>TRPG</h3>
+
+                <p>
+                    趣味はTRPGです。
+                </p>
+            </div>
+        </section>
+
+        <!-- ==============================
+             プログラミング経験
+        ============================== -->
+        <section id="programming">
+            <div class="section-title">
+                <span>03 / PROGRAMMING</span>
+                <h2>プログラミング</h2>
+            </div>
+
+            <div class="skill-card">
+                <h3>Java</h3>
+
+                <p>
+                    プログラミング経験のある言語です。
+                </p>
+
+                <span class="skill-tag">JAVA</span>
+            </div>
+        </section>
+
+        <!-- ==============================
+             この授業で学びたいこと
+        ============================== -->
+        <section id="learning">
+            <div class="section-title">
+                <span>04 / LEARNING</span>
+                <h2>これから学びたいこと</h2>
+            </div>
+
+            <div class="learning-content">
+
+                <p>
+                    この授業を通して、ソフトウェアについて
+                    もっと深く学んでいきたいです。
+                </p>
+
+                <div class="learning-list">
+                    <div class="learning-item">
+                        ソフトウェアについて
+                    </div>
+
+                    <div class="learning-item">
+                        OSSの使い方
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==============================
+             最後のメッセージ
+        ============================== -->
+        <section id="message">
+            <div class="message-decoration">＊</div>
+
+            <h2>ひとこと</h2>
+
+            <p>
+                精一杯頑張る！
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ==============================
+         フッター
+    ============================== -->
     <footer>
-      拓殖大学工学部『オープンソースソフトウェア』2026年度<br>
-      <a href="https://github.com/tomohitoy/oss-practice-2026/blob/main-07/chap07/README.md">第7回の資料</a>
-      ・
-      <a href="https://github.com/tomohitoy/oss-template-2026">テンプレート（tomohitoy/oss-template-2026）</a>
+        <p>© NEIMU NICK PORTFOLIO</p>
     </footer>
-  </main>
+
 </body>
 </html>
